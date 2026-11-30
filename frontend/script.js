@@ -547,7 +547,7 @@ document.querySelector("#np-list").addEventListener("click", event => {
 // and the CSS hides "off-page" sections.
 // Title and subtitle shown in the header for each page
 const PAGES = {
-  home:     { title: "Home",       subtitle: "Today at your clinic" },
+  home:     { title: "Home",       subtitle: "What needs doing today" },
   vials:    { title: "Open Vials", subtitle: "Opened multi-dose vials and time left before discard" },
   cohorts:  { title: "Impact",     subtitle: "Your clinic's real results, and an estimate for many clinics" },
   settings: { title: "Settings",   subtitle: "Simulation inputs sent to the optimizer" }
@@ -926,23 +926,26 @@ function costNote(priced, total) {
 }
 
 
-// ================== 13. WASTAGE PAGE ==================
+// ================== 13. DASHBOARD PAGE (was "Wastage") ==================
+// "How are we doing?": this week so far, the weekly recap, wastage over 7/30/90 days, stock health
+// and the discard log. Internally the page is still called "wastage" (data-page="wastage").
 (function () {
   if (USE_MOCK) return;   // the sample-data mode has no wastage records
 
-  // Heroicons "trash" (solid 24, MIT licence), same style as the other menu icons
-  const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd"/></svg>`;
+  // Heroicons "chart-bar" (solid 24, MIT licence), same style as the other menu icons
+  const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.375 2.625a1.875 1.875 0 0 0-1.875 1.875v15a1.875 1.875 0 0 0 1.875 1.875h.75a1.875 1.875 0 0 0 1.875-1.875v-15a1.875 1.875 0 0 0-1.875-1.875h-.75ZM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 0 1-1.875-1.875V8.625ZM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 0 1 3 19.875v-6.75Z"/></svg>`;
+  const OLD_TRASH_ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.5 4.478v.227a48.816 48.816 0 0 1 3.878.512.75.75 0 1 1-.256 1.478l-.209-.035-1.005 13.07a3 3 0 0 1-2.991 2.77H8.084a3 3 0 0 1-2.991-2.77L4.087 6.66l-.209.035a.75.75 0 0 1-.256-1.478A48.567 48.567 0 0 1 7.5 4.705v-.227c0-1.564 1.213-2.9 2.816-2.951a52.662 52.662 0 0 1 3.369 0c1.603.051 2.815 1.387 2.815 2.951Zm-6.136-1.452a51.196 51.196 0 0 1 3.273 0C14.39 3.05 15 3.684 15 4.478v.113a49.488 49.488 0 0 0-6 0v-.113c0-.794.609-1.428 1.364-1.452Zm-.355 5.945a.75.75 0 1 0-1.5.058l.347 9a.75.75 0 1 0 1.499-.058l-.346-9Zm5.48.058a.75.75 0 1 0-1.498-.058l-.347 9a.75.75 0 0 0 1.5.058l.345-9Z" clip-rule="evenodd"/></svg>`;
 
   // Menu items (sidebar on computers, tab bar on phones)
-  document.querySelector('.nav [data-tab="vials"]').insertAdjacentHTML("afterend", `<a href="#" data-tab="wastage">${ICON} Wastage</a>`);
-  document.querySelector('#tabbar [data-tab="vials"]').insertAdjacentHTML("afterend", `<button class="tab" data-tab="wastage">${ICON}Wastage</button>`);
-  PAGES.wastage = { title: "Wastage", subtitle: "What was thrown away, why, and what it cost" };
+  document.querySelector('.nav [data-tab="vials"]').insertAdjacentHTML("afterend", `<a href="#" data-tab="wastage">${ICON} Dashboard</a>`);
+  document.querySelector('#tabbar [data-tab="vials"]').insertAdjacentHTML("afterend", `<button class="tab" data-tab="wastage">${ICON}Dashboard</button>`);
+  PAGES.wastage = { title: "Dashboard", subtitle: "How your hospital is doing: this week, past weeks, and where waste comes from" };
 
   // The page
-  document.querySelector("#cohorts").insertAdjacentHTML("afterend", `
+  document.querySelector("#recap-card").insertAdjacentHTML("afterend", `
     <div class="card off-page" data-page="wastage">
       <div class="card-head wl-head">
-        <h2 id="wl-heading">Your last 7 days</h2>
+        <h2 id="wl-heading">Wastage: last 7 days</h2>
         <div class="wl-periods" role="group" aria-label="Period">
           <button class="wl-period active" data-days="7">7 days</button>
           <button class="wl-period" data-days="30">30 days</button>
@@ -951,6 +954,14 @@ function costNote(priced, total) {
       </div>
       <p class="form-msg error" id="wl-error"></p>
       <div class="stories" id="wl-stories"></div>
+    </div>
+
+    <div class="card off-page" data-page="wastage" id="stock-health-card">
+      <div class="card-head">
+        <h2>Stock health</h2>
+        <a href="#" class="muted hd-link" id="sh-open">Open Stock →</a>
+      </div>
+      <div id="stock-health"><p class="empty-note">Loading…</p></div>
     </div>
 
     <div class="card off-page" data-page="wastage">
@@ -972,7 +983,7 @@ function costNote(priced, total) {
       // getTimezoneOffset() is minutes BEHIND UTC, so flip the sign (Lagos -> 60)
       const r = await api(`/api/wastage?days=${days}&tz_offset=${-new Date().getTimezoneOffset()}`);
       error.textContent = "";
-      document.querySelector("#wl-heading").textContent = `Your last ${days} days`;
+      document.querySelector("#wl-heading").textContent = `Wastage: last ${days} days`;
       showStories(r);
       showRecords(r.records);
     } catch (err) {
@@ -982,59 +993,36 @@ function costNote(priced, total) {
 
   function showStories(r) {
     const box = document.querySelector("#wl-stories");
-    const clinicDays = r.by_day.filter(d => d.given > 0 || d.wasted > 0);
-    if (clinicDays.length === 0) {
-      box.innerHTML = storyCard("Nothing yet", `No vials were used or discarded in the last ${r.days} days.`, "light", true);
+    const clinicDays = r.by_day.filter(d => d.given > 0);
+    if (r.doses_given + r.doses_wasted === 0) {
+      box.innerHTML = `<p class="empty-note">No vials were used or discarded in the last ${r.days} days.</p>`;
       return;
     }
-    const cards = [];
+    // Same tidy tiles as the weekly recap: label on top, number, short note
+    const tiles = [];
+    const tile = (label, value, note, tone = "") => tiles.push(
+      `<div class="rc-tile ${tone}"><p class="rc-label">${label}</p><p class="rc-value">${value}</p><p class="rc-note">${note}</p></div>`);
 
-    // 1. The headline
-    if (r.doses_wasted === 0) {
-      cards.push(storyCard("Zero doses wasted", `Your team gave ${plural(r.doses_given, "dose")} and threw none away.`, "green", true));
-    } else {
-      cards.push(storyCard(`${r.doses_wasted.toLocaleString()} doses thrown away`,
-        `from ${plural(r.vials_discarded, "discarded vial")}, while your team gave ${r.doses_given.toLocaleString()} doses.`, "navy", true));
-    }
-
-    // 2. How often
-    if (r.doses_wasted) {
-      cards.push(storyCard(oneIn(r.doses_wasted, r.doses_given),
-        `doses taken out of opened vials ended up in the bin (${r.wastage_pct}%).`, "teal"));
-    }
-
-    // 3. What it cost (only from recorded prices)
-    if (r.cost != null) {
-      cards.push(storyCard(money(r.cost), `worth of vaccine lost${costNote(r.priced_discards, r.vials_discarded)}.`, "light"));
-    } else if (r.vials_discarded) {
-      cards.push(storyCard("Cost unknown", "No prices were recorded on these vials. Add the price paid when opening a vial to see this.", "light"));
-    }
-
-    // 4. Why
+    tile("Doses thrown away", r.doses_wasted.toLocaleString(),
+      `from ${plural(r.vials_discarded, "discarded vial")}; ${r.doses_given.toLocaleString()} doses given`, r.doses_wasted ? "" : "good");
+    tile("Wastage rate", `${r.wastage_pct}%`, r.doses_wasted ? `${oneIn(r.doses_wasted, r.doses_given)} opened doses` : "nothing wasted", r.doses_wasted ? "" : "good");
+    if (r.cost != null) tile("Cost of waste", money(r.cost), `from recorded prices${costNote(r.priced_discards, r.vials_discarded)}`);
+    else if (r.vials_discarded) tile("Cost of waste", "Unknown", "no prices recorded on these vials");
     if (r.by_reason.length) {
       const top = r.by_reason[0];
-      cards.push(storyCard(escapeHtml(top.label),
-        `was the top reason: ${Math.round(top.doses / r.doses_wasted * 100)}% of wasted doses.`, "green"));
+      tile("Main cause", `<span class="rc-long">${escapeHtml(top.label)}</span>`, `${Math.round(top.doses / r.doses_wasted * 100)}% of wasted doses`);
     }
-
-    // 5. Which vaccine
     const worstVaccine = r.by_vaccine.find(v => v.doses_wasted > 0);
-    if (worstVaccine) {
-      cards.push(storyCard(escapeHtml(worstVaccine.vaccine),
-        `wasted the most: ${plural(worstVaccine.doses_wasted, "dose")} (${worstVaccine.wastage_pct}% of its opened doses).`, "light"));
+    if (worstVaccine) tile("Most wasted vaccine", escapeHtml(worstVaccine.vaccine),
+      `${plural(worstVaccine.doses_wasted, "dose")} (${worstVaccine.wastage_pct}% of its opened doses)`);
+    if (clinicDays.length) {
+      const clean = clinicDays.filter(d => d.wasted === 0).length;
+      tile("Zero-waste days", `${clean} of ${clinicDays.length}`, "vaccination days with no waste", clean === clinicDays.length ? "good" : "");
     }
+    const worstDay = r.by_day.reduce((a, d) => (d.wasted > a.wasted ? d : a), { wasted: 0 });
+    if (worstDay.wasted > 0) tile("Toughest day", SHORT_DAY(worstDay.date), `${plural(worstDay.wasted, "dose")} wasted`);
 
-    // 6. Good days
-    const cleanDays = clinicDays.filter(d => d.wasted === 0).length;
-    cards.push(storyCard(`${cleanDays} of ${clinicDays.length}`, `clinic days had zero waste.`, "teal"));
-
-    // 7. Worst day
-    const worstDay = clinicDays.reduce((a, b) => (b.wasted > a.wasted ? b : a));
-    if (worstDay.wasted > 0) {
-      cards.push(storyCard(SHORT_DAY(worstDay.date), `was the toughest day: ${plural(worstDay.wasted, "dose")} wasted.`, "navy"));
-    }
-
-    box.innerHTML = cards.join("");
+    box.innerHTML = `<div class="rc-tiles">${tiles.join("")}</div>`;
   }
 
   function showRecords(records) {
@@ -1054,7 +1042,11 @@ function costNote(priced, total) {
 
   // Reload each time the page is opened, and when the period changes
   document.addEventListener("click", event => {
-    if (event.target.closest('[data-tab="wastage"]')) loadWastage();
+    if (event.target.closest('[data-tab="wastage"]')) { loadWastage(); renderStockHealth(); }
+  });
+  document.querySelector("#sh-open").addEventListener("click", event => {
+    event.preventDefault();
+    showPage("stock");
   });
   document.querySelector(".wl-periods").addEventListener("click", event => {
     const button = event.target.closest("[data-days]");
@@ -1089,27 +1081,51 @@ function costNote(priced, total) {
   }
 
   function showCards(d) {
+    // ---- Home: what needs doing right now ----
     document.querySelector("#hd-open").textContent = d.open_vials;
-    const notes = [];
-    if (d.expiring_soon) notes.push(`${d.expiring_soon} expiring within 2 h`);
-    if (d.expired_waiting) notes.push(`${d.expired_waiting} expired, discard now`);
     document.querySelector("#hd-open-sub").textContent =
-      notes.length ? notes.join(" · ") : `${plural(d.doses_left_open, "dose")} ready to use`;
+      d.open_vials ? `${plural(d.doses_left_open, "dose")} ready to use` : "No vials open";
 
     document.querySelector("#hd-given").textContent = d.doses_given_today.toLocaleString();
-    document.querySelector("#hd-given-sub").textContent = `${d.doses_given_week.toLocaleString()} this week (since Monday)`;
+    document.querySelector("#hd-given-sub").textContent = d.doses_given_today ? "Keep the queue moving" : "Nothing recorded yet today";
 
-    document.querySelector("#hd-wasted").textContent = d.doses_wasted_week.toLocaleString();
-    document.querySelector("#hd-wasted-sub").textContent = `${d.wastage_pct_week}% of doses from opened vials`;
+    const attention = d.expiring_soon + d.expired_waiting;
+    document.querySelector("#hd-attn").textContent = attention;
+    const notes = [];
+    if (d.expiring_soon) notes.push(`${d.expiring_soon} under 2 h left`);
+    if (d.expired_waiting) notes.push(`${d.expired_waiting} past the limit, discard`);
+    document.querySelector("#hd-attn-sub").textContent = notes.length ? notes.join(" · ") : "All open vials are fine";
+    document.querySelector("#hd-attn-card").classList.toggle("alarm", attention > 0);
+
+    // ---- Dashboard: this week so far (resets every Monday) ----
+    document.querySelector("#db-given").textContent = d.doses_given_week.toLocaleString();
+    let givenSub = "since Monday";
+    if (d.doses_given_prev_week) givenSub += ` · last week: ${d.doses_given_prev_week.toLocaleString()}`;
+    document.querySelector("#db-given-sub").textContent = givenSub;
+
+    document.querySelector("#db-wasted").textContent = `${d.wastage_pct_week}%`;
+    document.querySelector("#db-wasted-sub").textContent = d.doses_wasted_week
+      ? `${plural(d.doses_wasted_week, "dose")} from opened vials thrown away`
+      : (d.doses_given_week ? "Nothing thrown away so far" : "Nothing recorded yet this week");
+    const trend = document.querySelector("#db-trend");
+    const hadLastWeek = d.doses_given_prev_week + d.doses_wasted_prev_week > 0;
+    if (hadLastWeek && d.doses_given_week + d.doses_wasted_week > 0) {
+      const change = Math.round((d.wastage_pct_week - d.wastage_pct_prev_week) * 10) / 10;
+      trend.className = "trend-pill " + (change < 0 ? "good" : change > 0 ? "bad" : "same");
+      trend.textContent = change < 0 ? `▼ Better than last week (${d.wastage_pct_prev_week}%)`
+                        : change > 0 ? `▲ Worse than last week (${d.wastage_pct_prev_week}%)` : "● Same as last week";
+    } else {
+      trend.className = "";
+      trend.textContent = "";
+    }
 
     // Cost only from prices staff recorded; never a guess
-    const costSub = document.querySelector("#hd-cost").nextElementSibling;
     if (d.cost_wasted_week != null) {
-      document.querySelector("#hd-cost").textContent = money(d.cost_wasted_week);
-      costSub.textContent = "this week (since Monday), from recorded prices" + costNote(d.priced_discards_week, d.discards_week);
+      document.querySelector("#db-cost").textContent = money(d.cost_wasted_week);
+      document.querySelector("#db-cost-sub").textContent = "from recorded prices" + costNote(d.priced_discards_week, d.discards_week);
     } else {
-      document.querySelector("#hd-cost").textContent = "–";
-      costSub.textContent = d.discards_week ? "no prices recorded on this week's discarded vials" : "nothing discarded this week";
+      document.querySelector("#db-cost").textContent = "–";
+      document.querySelector("#db-cost-sub").textContent = d.discards_week ? "no prices recorded on this week's discarded vials" : "nothing discarded this week";
     }
   }
 
@@ -1164,16 +1180,39 @@ function costNote(priced, total) {
     homeBox.innerHTML = list.map(v => {
       const hours = v.seconds_left / 3600;
       const level = hours < DANGER_HOURS ? "danger" : hours < WARNING_HOURS ? "warning" : "";
+      const over = v.seconds_left <= 0;
       return `
-        <div class="hd-vial ${level}">
+        <div class="hd-vial ${over ? "danger" : level}">
           <div>
             <strong>${escapeHtml(v.vaccine_name)}</strong> <span class="muted">· ${escapeHtml(v.lot_number)}</span>
             <p class="muted">${plural(v.doses_left, "dose")} left</p>
           </div>
-          <span class="hd-time">${timeLeft(v.seconds_left)}</span>
+          <div class="hd-right">
+            <span class="hd-time">${over ? "Time's up" : timeLeft(v.seconds_left)}</span>
+            ${over ? `<button type="button" class="btn btn-small btn-discard" data-goto-vials>Discard</button>`
+                   : v.doses_left > 0 ? `<button type="button" class="btn btn-small" data-dose="${v.id}">+1 dose</button>` : ""}
+          </div>
         </div>`;
     }).join("");
   }
+
+  // "+1 dose" straight from Home
+  homeBox.addEventListener("click", async event => {
+    if (event.target.closest("[data-goto-vials]")) { showPage("vials"); return; }
+    const button = event.target.closest("[data-dose]");
+    if (!button) return;
+    button.disabled = true;
+    button.textContent = "Saving…";
+    try {
+      await api(`/api/vials/${button.dataset.dose}/doses`, { method: "POST", body: { count: 1 } });
+      showError(null);
+    } catch (error) {
+      showError(error.message, "Couldn't save that dose.");
+    }
+    loadDashboard();
+    if (typeof loadVials === "function") loadVials();
+    if (typeof loadPlan === "function") loadPlan();
+  });
 
   // "All open vials →" link
   document.querySelector("[data-goto]").addEventListener("click", event => {
@@ -1183,7 +1222,7 @@ function costNote(priced, total) {
 
   // Reload when Home is opened, and every 30 seconds
   document.addEventListener("click", event => {
-    if (event.target.closest('[data-tab="home"]')) loadDashboard();
+    if (event.target.closest('[data-tab="home"], [data-tab="wastage"]')) loadDashboard();
   });
   loadDashboard();
   setInterval(loadDashboard, VIAL_REFRESH_SECONDS * 1000);
@@ -1201,6 +1240,7 @@ async function loadStock() {
     stockData = await api("/api/stock");
     stockAlerts = stockData.alerts;
     renderStock();
+    if (typeof renderStockHealth === "function") renderStockHealth();
     refreshBatchPicker();
     renderVials();          // redraws the banner with the stock warnings
   } catch (error) {
@@ -2253,7 +2293,7 @@ function attachVaccinePicker(input) {
   older.addEventListener("click", () => { weeksBack += 1; load(); });
   newer.addEventListener("click", () => { if (weeksBack > 0) { weeksBack -= 1; load(); } });
   document.addEventListener("click", event => {
-    if (event.target.closest('[data-tab="home"]')) load();
+    if (event.target.closest('[data-tab="wastage"]')) load();
   });
   load();
 })();
@@ -2437,3 +2477,48 @@ function renderSessions() {
   });
   loadSchedule();
 })();
+
+
+
+// ================== 25. HOME QUICK ACTIONS + DASHBOARD STOCK HEALTH ==================
+// Quick actions jump to the right form; stock health sums up GET /api/stock for the Dashboard.
+document.querySelectorAll("[data-qa]").forEach(button => button.addEventListener("click", () => {
+  const go = { open: ["vials", "#open-vial-card", "#ov-vaccine"],
+               plan: ["vials", "#plan-card", "#pl-vaccine"],
+               delivery: ["stock", "#stock-form", "#rs-vaccine"] }[button.dataset.qa];
+  if (!go) return;
+  const page = go[0] === "stock" && !PAGES.stock ? "vials" : go[0];
+  showPage(page);
+  const card = document.querySelector(go[1]);
+  if (card) {
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.add("flash");
+    setTimeout(() => card.classList.remove("flash"), 1600);
+  }
+  const input = document.querySelector(go[2]);
+  if (input) setTimeout(() => input.focus({ preventScroll: true }), 400);
+}));
+
+function renderStockHealth() {
+  const box = document.querySelector("#stock-health");
+  if (!box) return;
+  if (!stockData) { box.innerHTML = `<p class="empty-note">Loading…</p>`; return; }
+  const kinds = [
+    ["expired", "Expired stock to remove", "red"],
+    ["expiry_risk", "Batches that will expire unused", "orange"],
+    ["expiring_soon", "Batches expiring soon", "amber"],
+    ["low_stock", "Vaccines running low", "blue"],
+  ];
+  const shelf = stockData.vaccines.reduce((sum, v) => sum + v.vials_in_stock, 0);
+  const counts = kinds.map(([kind, label, level]) => ({ kind, label, level, items: stockData.alerts.filter(a => a.kind === kind) }));
+  const tiles = counts.map(c => `
+    <div class="sh-tile sh-${c.level}${c.items.length ? "" : " zero"}">
+      <p class="sh-num">${c.items.length}</p><p class="sh-label">${c.label}</p>
+    </div>`).join("");
+  const problems = counts.filter(c => c.items.length);
+  const list = problems.length
+    ? `<ul class="sh-list">${problems.flatMap(c => c.items.slice(0, 3).map(a => `<li class="sh-${c.level}">${escapeHtml(a.message)}</li>`)).slice(0, 6).join("")}</ul>`
+    : `<p class="sh-ok">${ICONS.done}<span>All stock looks fine: nothing expired, nothing at risk, nothing running low.</span></p>`;
+  box.innerHTML = `<p class="muted sh-shelf">${plural(shelf, "unopened vial")} on the shelf across ${plural(stockData.vaccines.filter(v => v.vials_in_stock > 0).length, "vaccine")}.</p>
+    <div class="sh-tiles">${tiles}</div>${list}`;
+}
