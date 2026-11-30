@@ -16,35 +16,6 @@ if (localStorage.getItem("wasteless_user") || sessionStorage.getItem("wasteless_
   window.location.href = "index.html";
 }
 
-// ---------- 0. Impact numbers on the left panel ----------
-// The same numbers the Impact page shows: the real optimizer (POST /api/simulate) with its
-// default inputs. If the backend isn't running, the numbers stay "–"; the login still works.
-const SIMULATE_URL = LOGIN_URL.replace("/api/login", "/api/simulate");
-const DEFAULT_SIM_INPUTS = {
-  vaccine_type: "BCG", doses_per_vial: 20,
-  num_clinics: 100, daily_expected_patients: 35, expiry_hours: 6, cost_per_vial_usd: 4.5
-};
-
-function showImpact(metrics) {
-  document.querySelector("#stat-wastage").textContent =
-    (metrics.baseline_wastage_pct - metrics.optimized_wastage_pct).toFixed(1) + " pts";
-  document.querySelector("#stat-doses").textContent = metrics.doses_saved.toLocaleString();
-  document.querySelector("#stat-savings").textContent = "$" + Math.round(metrics.procurement_savings_usd).toLocaleString();
-}
-
-if (USE_BACKEND_LOGIN) {
-  fetch(SIMULATE_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(DEFAULT_SIM_INPUTS)
-  })
-    .then(response => (response.ok ? response.json() : null))
-    .then(data => { if (data) showImpact(data.summary_metrics); })
-    .catch(error => console.warn("Impact numbers not shown (backend not reachable):", error));
-} else if (typeof mockSimulate === "function") {
-  showImpact(mockSimulate(DEFAULT_INPUTS).summary_metrics);   // old demo mode, no backend
-}
-
 const form = document.querySelector("#login-form");
 const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
