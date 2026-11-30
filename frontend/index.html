@@ -31,7 +31,6 @@
         <!-- Menu icons: Heroicons, solid 24 (MIT licence) -->
         <a href="#" data-tab="home" class="active"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/><path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/></svg> Home</a>
         <a href="#" data-tab="vials"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 3.798v5.02a3 3 0 0 1-.879 2.121l-2.377 2.377a9.845 9.845 0 0 1 5.091 1.013 8.315 8.315 0 0 0 5.713.636l.285-.071-3.954-3.955a3 3 0 0 1-.879-2.121v-5.02a23.614 23.614 0 0 0-3 0Zm4.5.138a.75.75 0 0 0 .093-1.495A24.837 24.837 0 0 0 12 2.25a25.048 25.048 0 0 0-3.093.191A.75.75 0 0 0 9 3.936v4.882a1.5 1.5 0 0 1-.44 1.06l-6.293 6.294c-1.62 1.621-.903 4.475 1.471 4.88 2.686.46 5.447.698 8.262.698 2.816 0 5.576-.239 8.262-.697 2.373-.406 3.092-3.26 1.47-4.881L15.44 9.879A1.5 1.5 0 0 1 15 8.818V3.936Z" clip-rule="evenodd"/></svg> Open Vials</a>
-        <a href="#" data-tab="cohorts"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/><path fill-rule="evenodd" d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z" clip-rule="evenodd"/></svg> Impact</a>
       </nav>
     </aside>
 
@@ -182,54 +181,14 @@
       </section>
 
 
-      <!-- ========== IMPACT PAGE, PART 1: REAL RESULTS FROM THIS CLINIC'S RECORDS ========== -->
-      <div class="card" data-page="cohorts">
-        <h2>Your clinic's real impact</h2>
-        <p class="muted im-intro" id="ri-intro">Worked out only from what your staff recorded in WasteLess.</p>
-        <div class="stories" id="real-stories"><p class="empty-note">Loading…</p></div>
+      <!-- ========== DASHBOARD: before/after, from the hospital's own records ========== -->
+      <div class="card" data-page="wastage" id="since-card">
+        <h2>Since you started using WasteLess</h2>
+        <p class="muted im-intro" id="ri-intro">Your first 2 weeks compared with your latest 2 weeks. Worked out only from what your staff recorded.</p>
+        <div id="real-stories"><p class="empty-note">Loading…</p></div>
       </div>
 
-      <div class="card" data-page="cohorts">
-        <h2>How to book children, from your own records</h2>
-        <p class="muted im-intro">Based on the doses and vials your clinic recorded in the last 4 weeks.</p>
-        <div id="real-booking"></div>
-      </div>
 
-      <!-- ========== IMPACT PAGE, PART 2: ESTIMATE FOR MANY CLINICS (optimizer) ========== -->
-      <section class="card" id="settings" data-page="cohorts">
-        <div class="card-head">
-          <h2>Estimate for many clinics</h2>
-          <button type="button" class="btn btn-small btn-ghost" id="use-my-numbers">Use my clinic's numbers</button>
-        </div>
-        <p class="muted im-intro">A simulation by our optimizer: what WasteLess could save if many clinics like yours used it.</p>
-        <form id="sim-form">
-          <label>Vaccine
-            <select id="vaccine_type">
-              <option value="BCG">BCG (20 doses)</option>
-              <option value="Measles">Measles (10 doses)</option>
-            </select>
-          </label>
-          <label>Clinics
-            <input type="number" id="num_clinics" value="100" min="1" max="10000" />
-          </label>
-          <label>Patients / day
-            <input type="number" id="daily_expected_patients" value="35" min="1" />
-          </label>
-          <label>Open-vial limit (hours)
-            <input type="number" id="expiry_hours" value="6" min="1" step="0.5" />
-          </label>
-          <label>Cost per vial ($)
-            <input type="number" id="cost_per_vial_usd" value="4.5" min="0" step="0.01" />
-          </label>
-          <button type="submit" class="btn" id="run-btn">Run simulation</button>
-        </form>
-      </section>
-
-      <!-- Simulation results, as plain sentences (Impact page) -->
-      <div class="card" data-page="cohorts">
-        <h2 id="im-heading">What WasteLess would change</h2>
-        <div class="stories" id="impact-stories"><p class="empty-note">Run the simulation to see the results.</p></div>
-      </div>
 
       <!-- Bottom row: vials + cohort table -->
       <!-- Register a vial when it is opened (saved in the backend database) -->
@@ -239,12 +198,12 @@
           <h2>Today's session plan</h2>
           <span class="muted" id="plan-date"></span>
         </div>
-        <p class="muted plan-intro">Enter how many patients you expect today for each vaccine. WasteLess tells you how many vials to open.</p>
+        <p class="muted plan-intro">Enter how many children you expect today for each vaccine. WasteLess tells you how many vials to open.</p>
         <form id="plan-form" class="inline-form">
           <label>Vaccine
             <input type="text" id="pl-vaccine" maxlength="100" placeholder="e.g. BCG" autocomplete="off" />
           </label>
-          <label>Patients expected today
+          <label>Children expected today
             <input type="number" id="pl-children" min="0" max="10000" placeholder="e.g. 23" />
           </label>
           <button type="submit" class="btn" id="pl-btn">Add to today's plan</button>
@@ -252,6 +211,12 @@
         <p class="form-msg" id="pl-msg"></p>
         <div id="plan-list"></div>
       </section>
+
+      <div class="card" data-page="vials" id="booking-card">
+        <h2>Booking tips from your records</h2>
+        <p class="muted im-intro">Session sizes, busiest hours and how many booked children turn up, from the last 4 weeks.</p>
+        <div id="real-booking"></div>
+      </div>
 
       <!-- ========== VACCINATION DAYS (filled by script.js) ========== -->
       <section class="card" data-page="vials" id="days-card">
@@ -311,11 +276,8 @@
         <div id="vial-list" class="vial-list"></div>
       </div>
 
-      <div class="card" id="cohorts" data-page="cohorts">
-        <h2>Simulated booking plan for one clinic day</h2>
-        <p class="muted im-intro">Group children into time slots so each opened vial is shared by as many children as possible.</p>
-        <div id="cohort-list"></div>
-      </div>
+      <!-- Anchor: pages added by script.js (Clinics) are inserted after this -->
+      <div id="cohorts" class="hidden" aria-hidden="true"></div>
 
     </main>
   </div>
@@ -324,7 +286,6 @@
   <nav class="tabbar" id="tabbar">
     <button class="tab active" data-tab="home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/><path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/></svg>Home</button>
     <button class="tab" data-tab="vials"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.5 3.798v5.02a3 3 0 0 1-.879 2.121l-2.377 2.377a9.845 9.845 0 0 1 5.091 1.013 8.315 8.315 0 0 0 5.713.636l.285-.071-3.954-3.955a3 3 0 0 1-.879-2.121v-5.02a23.614 23.614 0 0 0-3 0Zm4.5.138a.75.75 0 0 0 .093-1.495A24.837 24.837 0 0 0 12 2.25a25.048 25.048 0 0 0-3.093.191A.75.75 0 0 0 9 3.936v4.882a1.5 1.5 0 0 1-.44 1.06l-6.293 6.294c-1.62 1.621-.903 4.475 1.471 4.88 2.686.46 5.447.698 8.262.698 2.816 0 5.576-.239 8.262-.697 2.373-.406 3.092-3.26 1.47-4.881L15.44 9.879A1.5 1.5 0 0 1 15 8.818V3.936Z" clip-rule="evenodd"/></svg>Vials<b class="tab-badge hidden" id="tab-badge">0</b></button>
-    <button class="tab" data-tab="cohorts"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"/><path fill-rule="evenodd" d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z" clip-rule="evenodd"/></svg>Impact</button>
   </nav>
 
   <!-- ========== DISCARD A VIAL (pop-up form) ========== -->
