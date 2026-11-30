@@ -136,27 +136,25 @@ function showSummary(data) {
   const clinics = data.input.num_clinics.toLocaleString();
   const oneInEvery = pct => (pct > 0 ? `about 1 in every ${Math.max(1, Math.round(100 / pct))}` : "none");
   document.querySelector("#im-heading").textContent =
-    `Estimate: what WasteLess could change across ${clinics} clinic${data.input.num_clinics === 1 ? "" : "s"}, every month`;
+    `What WasteLess could change across ${clinics} clinic${data.input.num_clinics === 1 ? "" : "s"}, in one month (projection)`;
 
-  document.querySelector("#impact-stories").innerHTML = [
-    storyCard(`${m.doses_saved.toLocaleString()} doses saved`,
-      "every month, compared with clinics where children just walk in whenever they come.", "navy", true),
-    storyCard(`${m.baseline_wastage_pct}% → ${m.optimized_wastage_pct}%`,
-      `of opened vaccine thrown away. Today that's ${oneInEvery(m.baseline_wastage_pct)} doses; ` +
-      `with WasteLess, ${oneInEvery(m.optimized_wastage_pct)}.`, "teal"),
-    storyCard(`${m.additional_children_immunized.toLocaleString()} more children`,
-      "could be vaccinated every month with the doses that would have been thrown away.", "green"),
-    storyCard("$" + Math.round(m.procurement_savings_usd).toLocaleString(),
-      "saved on vaccine purchases every month.", "light"),
-    storyCard(`${m.vials_spared.toLocaleString()} vials`,
-      `that don't need to be bought, shipped or kept cold, and ${m.estimated_waste_kg_avoided} kg less medical waste.`, "light")
-  ].join("");
+  const tile = (label, value, note, tone = "") =>
+    `<div class="rc-tile ${tone}"><p class="rc-label">${label}</p><p class="rc-value">${value}</p><p class="rc-note">${note}</p></div>`;
+  document.querySelector("#impact-stories").innerHTML = `<div class="rc-tiles proj-tiles">${[
+    tile("Wastage", `${m.baseline_wastage_pct}% → ${m.optimized_wastage_pct}%`,
+      `of opened doses thrown away (${oneInEvery(m.baseline_wastage_pct)} → ${oneInEvery(m.optimized_wastage_pct)})`, "good"),
+    tile("Doses saved", m.doses_saved.toLocaleString(), "that would otherwise be thrown away"),
+    tile("Extra children", m.additional_children_immunized.toLocaleString(), "who could be vaccinated with saved doses"),
+    tile("Money saved", "$" + Math.round(m.procurement_savings_usd).toLocaleString(), "on vaccine purchases"),
+    tile("Vials spared", m.vials_spared.toLocaleString(), `not bought, shipped or kept cold; ${m.estimated_waste_kg_avoided} kg less medical waste`),
+  ].join("")}</div>`;
 }
 
 
 // ================== 5. HOW TO BOOK CHILDREN (plain sentences) ==================
 function showCohorts(cohorts) {
   const box = document.querySelector("#cohort-list");
+  if (!box) return;   // the simulated booking plan card was removed
   if (!cohorts.length) {
     box.innerHTML = `<p class="empty-note">No booking suggestion for these settings.</p>`;
     return;
@@ -542,14 +540,13 @@ document.querySelector("#np-list").addEventListener("click", event => {
 
 
 // ================== 8. PAGES ==================
-// Every section has data-page="home" / "vials" / "cohorts" / "settings".
+// Every section has data-page="home" / "vials" / "stock" / "wastage" (Dashboard) / "clinics".
 // showPage() adds the class "off-page" to sections that don't belong to the chosen page,
 // and the CSS hides "off-page" sections.
 // Title and subtitle shown in the header for each page
 const PAGES = {
   home:     { title: "Home",       subtitle: "What needs doing today" },
   vials:    { title: "Open Vials", subtitle: "Opened multi-dose vials and time left before discard" },
-  cohorts:  { title: "Impact",     subtitle: "Your clinic's real results, and an estimate for many clinics" },
   settings: { title: "Settings",   subtitle: "Simulation inputs sent to the optimizer" }
 };
 
@@ -600,29 +597,22 @@ async function runSimulation() {
     const data = await getSimulation(readForm());
     showError(null);
     showSummary(data);
-    showCohorts(data.cohorts);
     if (USE_MOCK) startVials(data.open_vials);   // real vials come from loadVials()
   } catch (error) {
     showError(error.message);
     console.error(error);
   } finally {
     button.disabled = false;
-    button.textContent = "Run simulation";
+    button.textContent = "Run projection";
   }
 }
 
 // Show a "Sample data" label while we're not using the real API
 document.querySelector("#sample-badge").classList.toggle("hidden", !USE_MOCK);
 
-// When the form is submitted, stop the page reloading and run the simulation
-document.querySelector("#sim-form").addEventListener("submit", event => {
-  event.preventDefault();
-  runSimulation();
-  showPage("cohorts"); // jump to the simulation results
-});
-
-// Run once when the page first opens
-runSimulation();
+// The many-clinics projection (optimizer) was removed from the screens for now.
+// POST /api/simulate still works in the backend, and runSimulation() is kept for the sample-data mode.
+if (USE_MOCK) runSimulation();
 
 
 // ================== 10. OPEN A NEW VIAL ==================
@@ -942,7 +932,7 @@ function costNote(priced, total) {
   PAGES.wastage = { title: "Dashboard", subtitle: "How your hospital is doing: this week, past weeks, and where waste comes from" };
 
   // The page
-  document.querySelector("#recap-card").insertAdjacentHTML("afterend", `
+  document.querySelector("#since-card").insertAdjacentHTML("afterend", `
     <div class="card off-page" data-page="wastage">
       <div class="card-head wl-head">
         <h2 id="wl-heading">Wastage: last 7 days</h2>
@@ -964,7 +954,7 @@ function costNote(priced, total) {
       <div id="stock-health"><p class="empty-note">Loading…</p></div>
     </div>
 
-    <div class="card off-page" data-page="wastage">
+    <div class="card off-page" data-page="wastage" id="discard-log-card">
       <h2>Discard log</h2>
       <div class="table-wrap">
         <table class="table wl-table">
@@ -973,6 +963,7 @@ function costNote(priced, total) {
         </table>
       </div>
     </div>`);
+
 
   let days = 7;
   const whenLabel = iso => new Date(iso).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
@@ -1588,46 +1579,35 @@ function renderRealImpact(r) {
   const since = r.first_record
     ? new Date(r.first_record + "T12:00:00").toLocaleDateString([], { day: "numeric", month: "long", year: "numeric" }) : "";
   const oneInEvery = p => (p > 0 ? `1 in every ${Math.max(1, Math.round(100 / p))}` : "none");
-  const cards = [];
+  const tile = (label, value, note, tone = "") =>
+    `<div class="rc-tile ${tone}"><p class="rc-label">${label}</p><p class="rc-value">${value}</p><p class="rc-note">${note}</p></div>`;
 
   if (!r.first_record) {
-    box.innerHTML = storyCard("Nothing recorded yet",
-      "Open vials, give doses and record discards. Your real results will appear here.", "light", true);
-    document.querySelector("#real-booking").innerHTML = `<p class="empty-note">No records yet.</p>`;
-    return;
-  }
-
-  if (!r.enough_history) {
-    cards.push(storyCard("Keep recording",
-      `WasteLess compares your first two weeks with your latest two weeks. You have ${plural(r.history_days, "day")} of records so far.`,
-      "light", true));
+    box.innerHTML = `<p class="empty-note">Nothing recorded yet. Open vials, give doses and record discards, and your results will appear here.</p>`;
   } else {
-    const w = r.window_days;
-    if (r.doses_saved > 0) {
-      cards.push(storyCard(`${r.doses_saved.toLocaleString()} doses saved`,
-        `in the last ${w} days, compared with how much your clinic wasted in its first ${w} days using WasteLess.`, "navy", true));
+    const tiles = [];
+    if (!r.enough_history) {
+      box.innerHTML = `<p class="empty-note">Keep recording: this compares your first 2 weeks with your latest 2 weeks, and you have ${plural(r.history_days, "day")} of records so far.</p>`
+        + `<div class="rc-tiles since-tiles">${tile("Since " + since, `${r.total_doses_given.toLocaleString()} doses`, `given · ${plural(r.total_vials_opened, "vial")} opened · ${plural(r.total_doses_wasted, "dose")} wasted`)}</div>`;
     } else {
-      cards.push(storyCard("No drop in wastage yet",
-        `Your clinic is wasting ${r.recent_wastage_pct}% of opened doses now, vs ${r.start_wastage_pct}% in its first ${w} days.`, "navy", true));
+      const w = r.window_days;
+      const better = r.recent_wastage_pct < r.start_wastage_pct;
+      tiles.push(tile("Wastage", `${r.start_wastage_pct}% → ${r.recent_wastage_pct}%`,
+        `first ${w} days vs last ${w} days (${oneInEvery(r.start_wastage_pct)} → ${oneInEvery(r.recent_wastage_pct)})`, better ? "good" : "bad"));
+      tiles.push(tile("Doses saved", r.doses_saved > 0 ? r.doses_saved.toLocaleString() : "0",
+        r.doses_saved > 0 ? `in the last ${w} days, compared with your start` : "no drop in wastage yet", r.doses_saved > 0 ? "good" : ""));
+      if (r.doses_saved > 0) tiles.push(tile("Extra children", r.doses_saved.toLocaleString(), "could have been vaccinated with the saved doses"));
+      tiles.push(r.money_saved != null
+        ? tile("Money saved", money(r.money_saved), "from the prices your staff recorded")
+        : tile("Money saved", "Unknown", "record prices on vials or deliveries to see this"));
+      tiles.push(tile("Since " + since, `${r.total_doses_given.toLocaleString()} doses`,
+        `given · ${plural(r.total_vials_opened, "vial")} opened · ${plural(r.total_doses_wasted, "dose")} wasted`));
+      box.innerHTML = `<div class="rc-tiles since-tiles">${tiles.join("")}</div>`;
     }
-    cards.push(storyCard(`${r.start_wastage_pct}% → ${r.recent_wastage_pct}%`,
-      `of opened doses thrown away: your first ${w} days vs the last ${w} days ` +
-      `(${oneInEvery(r.start_wastage_pct)} → ${oneInEvery(r.recent_wastage_pct)}).`, "teal"));
-    if (r.doses_saved > 0) {
-      cards.push(storyCard(`${r.doses_saved.toLocaleString()} more children`,
-        "could have been vaccinated with the doses your clinic saved.", "green"));
-    }
-    cards.push(r.money_saved != null
-      ? storyCard(money(r.money_saved), "saved, worked out from the prices your staff recorded on vials.", "light")
-      : storyCard("Money saved: unknown", "Record the price paid when you open vials or receive stock to see this.", "light"));
   }
-  cards.push(storyCard(`${r.total_doses_given.toLocaleString()} doses given`,
-    `since ${since}: ${plural(r.total_vials_opened, "vial")} opened, ${plural(r.total_vials_discarded, "vial")} discarded ` +
-    `(${plural(r.total_doses_wasted, "dose")}).`, "light"));
-  box.innerHTML = cards.join("");
 
-  document.querySelector("#real-booking").innerHTML = r.booking.length === 0
-    ? `<p class="empty-note">No doses recorded in the last 4 weeks.</p>`
+  document.querySelector("#real-booking").innerHTML = !r.booking || r.booking.length === 0
+    ? `<p class="empty-note">No doses recorded in the last 4 weeks yet.</p>`
     : r.booking.map(b => `
         <div class="rb-vaccine">
           <h3>${escapeHtml(b.vaccine)}</h3>
@@ -1638,7 +1618,8 @@ function renderRealImpact(r) {
 (function () {
   if (USE_MOCK) return;
   // "Use my clinic's numbers": fill the estimate with this clinic's real averages, then run it
-  document.querySelector("#use-my-numbers").addEventListener("click", () => {
+  const useMine = document.querySelector("#use-my-numbers");
+  if (useMine) useMine.addEventListener("click", () => {
     if (!realImpact || !realImpact.avg_children_per_clinic_day) {
       showError("Record a few clinic days first, so there are real numbers to use.", "Not enough records yet.");
       return;
@@ -1649,7 +1630,7 @@ function renderRealImpact(r) {
     document.querySelector("#sim-form").requestSubmit();
   });
   document.addEventListener("click", event => {
-    if (event.target.closest('[data-tab="cohorts"]')) loadImpact();
+    if (event.target.closest('[data-tab="wastage"], [data-tab="vials"]')) loadImpact();
   });
   loadImpact();
 })();
@@ -1754,8 +1735,8 @@ async function loadClinicList() {
 
   // Heroicons "building-office-2" (solid 24, MIT licence)
   const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 2.25a.75.75 0 0 0 0 1.5v16.5h-.75a.75.75 0 0 0 0 1.5H15v-18a.75.75 0 0 0 0-1.5H3ZM6.75 19.5v-2.25a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75v2.25a.75.75 0 0 1-.75.75h-3a.75.75 0 0 1-.75-.75ZM6 6.75A.75.75 0 0 1 6.75 6h.75a.75.75 0 0 1 0 1.5h-.75A.75.75 0 0 1 6 6.75ZM6.75 9a.75.75 0 0 0 0 1.5h.75a.75.75 0 0 0 0-1.5h-.75ZM6 12.75a.75.75 0 0 1 .75-.75h.75a.75.75 0 0 1 0 1.5h-.75a.75.75 0 0 1-.75-.75ZM10.5 6a.75.75 0 0 0 0 1.5h.75a.75.75 0 0 0 0-1.5h-.75Zm-.75 3.75A.75.75 0 0 1 10.5 9h.75a.75.75 0 0 1 0 1.5h-.75a.75.75 0 0 1-.75-.75ZM10.5 12a.75.75 0 0 0 0 1.5h.75a.75.75 0 0 0 0-1.5h-.75ZM16.5 6.75v15h5.25a.75.75 0 0 0 0-1.5H21v-12a.75.75 0 0 0 0-1.5h-4.5Zm1.5 4.5a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75h-.008a.75.75 0 0 1-.75-.75v-.008Zm.75 2.25a.75.75 0 0 0-.75.75v.008c0 .414.336.75.75.75h.008a.75.75 0 0 0 .75-.75v-.008a.75.75 0 0 0-.75-.75h-.008ZM18 17.25a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75h-.008a.75.75 0 0 1-.75-.75v-.008Z" clip-rule="evenodd"/></svg>`;
-  document.querySelector('.nav [data-tab="cohorts"]').insertAdjacentHTML("afterend", `<a href="#" data-tab="clinics">${ICON} Clinics</a>`);
-  document.querySelector('#tabbar [data-tab="cohorts"]').insertAdjacentHTML("afterend", `<button class="tab" data-tab="clinics">${ICON}Clinics</button>`);
+  document.querySelector(".nav").insertAdjacentHTML("beforeend", `<a href="#" data-tab="clinics">${ICON} Clinics</a>`);
+  document.querySelector("#tabbar").insertAdjacentHTML("beforeend", `<button class="tab" data-tab="clinics">${ICON}Clinics</button>`);
   PAGES.clinics = { title: "Clinics", subtitle: "Every clinic side by side, and where stock should move" };
 
   document.querySelector("#cohorts").insertAdjacentHTML("afterend", `
