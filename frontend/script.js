@@ -1097,7 +1097,7 @@ function costNote(priced, total) {
       notes.length ? notes.join(" · ") : `${plural(d.doses_left_open, "dose")} ready to use`;
 
     document.querySelector("#hd-given").textContent = d.doses_given_today.toLocaleString();
-    document.querySelector("#hd-given-sub").textContent = `${d.doses_given_week.toLocaleString()} this week`;
+    document.querySelector("#hd-given-sub").textContent = `${d.doses_given_week.toLocaleString()} this week (since Monday)`;
 
     document.querySelector("#hd-wasted").textContent = d.doses_wasted_week.toLocaleString();
     document.querySelector("#hd-wasted-sub").textContent = `${d.wastage_pct_week}% of doses from opened vials`;
@@ -1106,7 +1106,7 @@ function costNote(priced, total) {
     const costSub = document.querySelector("#hd-cost").nextElementSibling;
     if (d.cost_wasted_week != null) {
       document.querySelector("#hd-cost").textContent = money(d.cost_wasted_week);
-      costSub.textContent = "this week, from recorded prices" + costNote(d.priced_discards_week, d.discards_week);
+      costSub.textContent = "this week (since Monday), from recorded prices" + costNote(d.priced_discards_week, d.discards_week);
     } else {
       document.querySelector("#hd-cost").textContent = "–";
       costSub.textContent = d.discards_week ? "no prices recorded on this week's discarded vials" : "nothing discarded this week";
@@ -1115,6 +1115,7 @@ function costNote(priced, total) {
 
   function showStories(d) {
     const box = document.querySelector("#hd-stories");
+    if (!box) return;   // the "Last 7 days" card was replaced by the weekly recap
     const lines = [];
 
     // Doses given (and vs last week)
@@ -2209,24 +2210,25 @@ function attachVaccinePicker(input) {
       const diff = r.doses_given - r.prev_doses_given;
       givenLine += diff === 0 ? ", the same as the week before" : ` · ${Math.abs(diff)} ${diff > 0 ? "more" : "fewer"} than the week before`;
     }
-    let wasteBig, wasteLine, wasteTone;
+    // Waste: the big number, then a green (better) or red (worse) arrow against the week before
+    let wasteBig, wasteLine, trend = "";
     if (r.doses_wasted === 0) {
-      wasteBig = "Zero waste";
-      wasteLine = "Not a single dose was thrown away.";
-      wasteTone = "green";
+      wasteBig = "0%";
+      wasteLine = "Not a single dose from opened vials was thrown away.";
     } else {
-      wasteBig = `${r.wastage_pct}% wasted`;
-      wasteLine = `${plural(r.doses_wasted, "dose")} from opened vials ended in the bin`;
-      if (r.prev_wastage_pct != null && r.prev_wastage_pct !== r.wastage_pct) {
-        const better = r.wastage_pct < r.prev_wastage_pct;
-        wasteLine += ` · <span class="rc-trend ${better ? "up" : "down"}">${better ? "▼ down" : "▲ up"} from ${r.prev_wastage_pct}%</span>`;
-      }
-      wasteTone = r.prev_wastage_pct != null && r.wastage_pct < r.prev_wastage_pct ? "teal" : "navy";
+      wasteBig = `${r.wastage_pct}%`;
+      wasteLine = `of doses from opened vials were thrown away (${plural(r.doses_wasted, "dose")})`;
+    }
+    if (r.prev_wastage_pct != null) {
+      const change = Math.round((r.wastage_pct - r.prev_wastage_pct) * 10) / 10;
+      if (change < 0) trend = `<span class="rc-pill good">▼ Better: down from ${r.prev_wastage_pct}% last week</span>`;
+      else if (change > 0) trend = `<span class="rc-pill bad">▲ Worse: up from ${r.prev_wastage_pct}% last week</span>`;
+      else trend = `<span class="rc-pill same">● Same as last week</span>`;
     }
     const hero = `
       <div class="rc-hero">
         <div class="rc-big rc-navy"><p class="rc-label">Doses given</p><p class="rc-num">${r.doses_given.toLocaleString()}</p><p class="rc-note">${givenLine}</p></div>
-        <div class="rc-big rc-${wasteTone}"><p class="rc-label">Waste</p><p class="rc-num">${wasteBig}</p><p class="rc-note">${wasteLine}</p></div>
+        <div class="rc-big rc-navy"><p class="rc-label">Wastage</p><p class="rc-num">${wasteBig}</p><p class="rc-note">${wasteLine}</p>${trend}</div>
       </div>`;
 
     // ---- Row 2: highlights, all the same size ----
