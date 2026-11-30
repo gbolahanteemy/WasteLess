@@ -2044,13 +2044,13 @@ class Dashboard(BaseModel):
     expired_waiting: int          # past the time limit but not discarded yet
     doses_left_open: int          # doses still usable in open vials
     doses_given_today: int
-    doses_given_week: int         # last 7 days including today
+    doses_given_week: int         # this week so far (since Monday)
     doses_wasted_week: int
     wastage_pct_week: float
     discards_week: int
     cost_wasted_week: Optional[float]   # only from vials with a recorded price
     priced_discards_week: int
-    doses_given_prev_week: int    # the 7 days before that, for "compared with last week"
+    doses_given_prev_week: int    # last week (Monday to Sunday), for "compared with last week"
     doses_wasted_prev_week: int
     wastage_pct_prev_week: float
     top_reason_week: Optional[str]      # label of the reason that wasted the most doses
@@ -2070,8 +2070,8 @@ def dashboard(
 def build_dashboard(clinic_id: int, tz_offset: int) -> Dashboard:
     local = timezone(timedelta(minutes=tz_offset))
     today = now_utc().astimezone(local).date()
-    week_start = today - timedelta(days=6)
-    prev_start = week_start - timedelta(days=7)
+    week_start = today - timedelta(days=today.weekday())   # this Monday: the week's numbers start again every Monday
+    prev_start = week_start - timedelta(days=7)            # last week, Monday to Sunday
 
     with db() as con:
         vials = [vial_out(r) for r in con.execute(
