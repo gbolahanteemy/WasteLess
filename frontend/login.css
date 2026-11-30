@@ -43,30 +43,28 @@ body {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: white;          /* the logo is navy & green, so it sits on a white badge */
-  padding: 10px 18px 10px 12px;
-  border-radius: 14px;
+  gap: 12px;
   font-size: 22px;
   font-weight: 800;
   align-self: flex-start;
 }
-.brand-logo img { width: 44px; height: 44px; }
+/* The symbol's navy parts would vanish on the dark panel, so it sits in a small white circle */
+.brand-logo img {
+  width: 52px;
+  height: 52px;
+  padding: 5px;
+  background: white;
+  border-radius: 50%;
+}
+/* Lighter text colours for the dark panel */
+.brand-logo .logo-waste { color: white; }
+.brand-logo .logo-less { color: #7ee06a; }
 
 .brand-message h1 { font-size: 44px; line-height: 1.1; margin-bottom: 16px; }
 .brand-message p { font-size: 17px; line-height: 1.6; opacity: 0.9; max-width: 440px; }
 
-.brand-stats { display: flex; gap: 14px; flex-wrap: wrap; }
-.brand-stats div {
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
-  padding: 14px 16px;
-  min-width: 130px;
-}
-.brand-stats strong { display: block; font-size: 22px; }
-.brand-stats span { font-size: 12px; opacity: 0.85; }
-.brand-note { font-size: 11px; opacity: 0.7; margin-top: -20px; }
+/* Keep the message in the middle of the panel, below the logo */
+.brand-message { margin: auto 0; }
 
 /* ===== Right: form ===== */
 .form-panel {
