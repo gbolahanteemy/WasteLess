@@ -573,7 +573,7 @@ h2 { font-size: 15px; color: var(--primary); margin-bottom: 14px; }
 
 /* Recap layout: 1) two headline numbers  2) equal highlight tiles  3) what to work on */
 .recap-body { display: flex; flex-direction: column; gap: 14px; }
-.rc-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rc-hero { display: grid; grid-template-columns: 3fr 2fr; gap: 14px; }
 .rc-big { border-radius: 14px; padding: 22px 24px; color: #fff; }
 .rc-navy  { background: linear-gradient(135deg, #045572, #0a7ea4); }
 .rc-teal  { background: linear-gradient(135deg, #0a7ea4, #14a3a3); }
@@ -694,14 +694,3 @@ h2 { font-size: 15px; color: var(--primary); margin-bottom: 14px; }
   .np-backdrop:not(.hidden) { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(15, 23, 42, 0.35); }
   .alert-strip { flex-wrap: wrap; }
 }
-
-/* Wastage trend: green arrow = less waste than last week, red arrow = more */
-.rc-pill { display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 999px; font-size: 12.5px;
-           font-weight: 700; color: #fff; }
-.rc-pill.good { background: #2f9e1f; }
-.rc-pill.bad  { background: #dc2626; }
-.rc-pill.same { background: rgba(255, 255, 255, 0.22); }
-.home-grid { margin-bottom: 20px; }
-#sessions-card { margin-bottom: 0; }
-.recap-head { margin-bottom: 14px; }
-.home-grid { margin-bottom: 0; }
