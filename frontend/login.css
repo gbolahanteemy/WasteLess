@@ -43,20 +43,15 @@ body {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  background: white;          /* the logo is navy & green, so it sits on a white badge */
+  padding: 10px 18px 10px 12px;
+  border-radius: 14px;
   font-size: 22px;
   font-weight: 800;
   align-self: flex-start;
-  
-.brand-logo img {
-  width: 52px;
-  height: 52px;
-  padding: 5px;
-  background: white;
-  border-radius: 50%;
-
-.brand-logo .logo-waste { color: white; }
-.brand-logo .logo-less { color: #7ee06a; }
+}
+.brand-logo img { width: 44px; height: 44px; }
 
 .brand-message h1 { font-size: 44px; line-height: 1.1; margin-bottom: 16px; }
 .brand-message p { font-size: 17px; line-height: 1.6; opacity: 0.9; max-width: 440px; }
